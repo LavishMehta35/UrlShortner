@@ -201,16 +201,4 @@ This project is a great learning/reference implementation, but a few things shou
 - **`restrictTo` middleware doesn't `return` after redirecting** unauthenticated users in one branch, which could allow execution to continue past the redirect in edge cases — worth a defensive `return` there.
 - **No rate limiting** on link creation or login attempts.
 
-## Suggested Improvements
 
-- Hash passwords with `bcrypt` before saving/comparing.
-- Move secrets/config (`JWT_SECRET`, `MONGO_URI`, `PORT`) into a `.env` file using `dotenv`.
-- Add request validation (e.g. with `zod` or `joi`).
-- Add a custom-alias option when creating short URLs.
-- Add expiry dates for links.
-- Add pagination to the admin dashboard for large datasets.
-- Add automated tests (Jest/Mocha + Supertest).
-
-## License
-
-Licensed under **ISC** (as declared in `package.json`).
