@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>URL Shortener</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f1117;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:500px;
+    background:#181a20;
+    border:1px solid #2d2f36;
+    border-radius:18px;
+    padding:35px;
+}
+
+h1{
+    text-align:center;
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#9ca3af;
+    margin-bottom:35px;
+    font-size:15px;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border-radius:10px;
+    border:1px solid #2d2f36;
+    background:#111318;
+    color:white;
+    outline:none;
+    font-size:15px;
+}
+
+input:focus{
+    border-color:#6366f1;
+}
+
+.generate-btn{
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#6366f1;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.generate-btn:hover{
+    background:#4f46e5;
+}
+
+.result{
+    margin-bottom:25px;
+}
+
+.result p{
+    color:#9ca3af;
+    margin-bottom:10px;
+}
+
+.copy-box{
+    display:flex;
+    gap:10px;
+}
+
+.copy-box input{
+    flex:1;
+}
+
+.copy-btn{
+    padding:0 18px;
+    background:#242731;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.copy-btn:hover{
+    background:#353945;
+}
+
+.footer{
+    text-align:center;
+    color:#777;
+    margin-top:30px;
+    font-size:13px;
+}
+
+.table-container{
+    margin-top:35px;
+}
+
+.table-container h2{
+    font-size:20px;
+    margin-bottom:15px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:12px;
+    background:#111318;
+}
+
+th{
+    background:#20242d;
+    color:#fff;
+    padding:14px;
+    text-align:left;
+    font-size:14px;
+}
+
+td{
+    padding:14px;
+    border-top:1px solid #2d2f36;
+    font-size:14px;
+}
+
+tr:hover{
+    background:#1a1d24;
+}
+
+a{
+    color:#6366f1;
+    text-decoration:none;
+}
+
+.original{
+    max-width:180px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.copy-small{
+    background:#6366f1;
+    color:white;
+    border:none;
+    border-radius:6px;
+    padding:8px 12px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.copy-small:hover{
+    background:#4f46e5;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>🔗 URL Shortener</h1>
+
+<p class="subtitle">
+Paste a long URL and generate a short link instantly.
+</p>
+
+<% if(locals.id){ %>
+
+<div class="result">
+
+<p>Your Short URL</p>
+
+<div class="copy-box">
+
+<input
+type="text"
+id="shortUrl"
+placeholder="your short URL"
+value="http://localhost:7003/<%= id %>"
+>
+
+<button
+type="button"
+class="copy-btn"
+id="copyBtn">
+Copy
+</button>
+
+</div>
+
+</div>
+
+<% } %>
+
+<form action="/url" method="POST">
+
+<input
+type="url"
+name="url"
+placeholder="https://example.com"
+required>
+
+<button
+type="submit"
+class="generate-btn">
+Generate Short URL
+</button>
+
+</form>
+
+<% if (locals.urls && urls.length > 0) { %>
+
+<div class="table-container">
+
+<h2>Your URLs</h2>
+
+<table>
+
+<thead>
+
+<tr>
+<th>Short URL</th>
+<th>Original URL</th>
+<th>Clicks</th>
+<th>Copy</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<% urls.forEach((url)=>{ %>
+
+<tr>
+
+<td>
+<a
+href="/<%= url.shortId %>"
+target="_blank">
+<%= url.shortId %>
+</a>
+</td>
+
+<td class="original">
+<%= url.redirectURL %>
+</td>
+
+<td>
+<%= url.visitHistory.length %>
+</td>
+
+<td>
+
+<button
+class="copy-small"
+onclick="copyUrl('http://localhost:7003/<%= url.shortId %>')">
+
+Copy
+
+</button>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</tbody>
+
+</table>
+
+</div>
+
+<% } %>
+
+<div class="footer">
+Made with ❤️ using Node.js • Express • MongoDB
+</div>
+
+</div>
+
+<script>
+
+const copyBtn=document.getElementById("copyBtn");
+
+if(copyBtn){
+
+copyBtn.addEventListener("click",async()=>{
+
+const url=document.getElementById("shortUrl").value;
+
+try{
+
+await navigator.clipboard.writeText(url);
+
+copyBtn.innerText="Copied ✓";
+
+setTimeout(()=>{
+
+copyBtn.innerText="Copy";
+
+},2000);
+
+}catch(err){
+
+alert("Unable to copy.");
+
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

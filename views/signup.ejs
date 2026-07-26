@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sign Up</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0f1117;
+    color:#fff;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:420px;
+    background:#181a20;
+    border:1px solid #2d2f36;
+    border-radius:18px;
+    padding:35px;
+}
+
+h1{
+    text-align:center;
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#9ca3af;
+    font-size:15px;
+    margin-bottom:30px;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+label{
+    font-size:14px;
+    color:#d1d5db;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border-radius:10px;
+    border:1px solid #2d2f36;
+    background:#111318;
+    color:#fff;
+    outline:none;
+    font-size:15px;
+}
+
+input::placeholder{
+    color:#6b7280;
+}
+
+input:focus{
+    border-color:#6366f1;
+}
+
+button{
+    margin-top:10px;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#6366f1;
+    color:#fff;
+    font-size:16px;
+    font-weight:500;
+    cursor:pointer;
+    transition:.25s;
+}
+
+button:hover{
+    background:#4f46e5;
+}
+
+.footer{
+    margin-top:25px;
+    text-align:center;
+    color:#9ca3af;
+    font-size:14px;
+}
+
+.footer a{
+    color:#6366f1;
+    text-decoration:none;
+}
+
+.footer a:hover{
+    text-decoration:underline;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Create Account 🚀</h1>
+
+<p class="subtitle">
+Sign up to start creating and managing your short URLs.
+</p>
+
+<form action="/user" method="POST">
+
+<div>
+<label>Full Name</label>
+<input
+type="text"
+name="name"
+placeholder="Enter your full name"
+required>
+</div>
+
+<div>
+<label>Email</label>
+<input
+type="email"
+name="email"
+placeholder="Enter your email"
+required>
+</div>
+
+<div>
+<label>Password</label>
+<input
+type="password"
+name="password"
+placeholder="Create a password"
+required>
+</div>
+
+<button type="submit">
+Create Account
+</button>
+
+</form>
+
+<div class="footer">
+Already have an account?
+<a href="/login">Login</a>
+</div>
+
+</div>
+
+</body>
+</html>
